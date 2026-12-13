@@ -1,0 +1,134 @@
+/* Soft & Soothing Theme */
+:root {
+    --bg-color: #FDFBF7; /* Cream background */
+    --primary-color: #2A9D8F; /* Soft Teal */
+    --primary-hover: #21867a;
+    --text-main: #264653; /* Dark Slate */
+    --card-bg: #FFFFFF;
+    --border-color: #E9ECEF;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* Header */
+header {
+    display: flex;
+    justify-content: space-between;
+    padding: 20px;
+    background-color: var(--card-bg);
+    border-bottom: 2px solid var(--border-color);
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+
+/* Main Container */
+main {
+    flex: 1;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+/* Screens */
+.screen {
+    display: none;
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+    background: var(--card-bg);
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+}
+
+.screen.active {
+    display: block;
+    animation: fadeIn 0.4s ease;
+}
+
+h1 {
+    margin-bottom: 10px;
+    color: var(--primary-color);
+}
+
+p {
+    margin-bottom: 25px;
+    font-size: 1.1rem;
+    color: #666;
+}
+
+/* Buttons */
+.primary-btn {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    border-radius: 12px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    width: 100%;
+    transition: 0.2s;
+    box-shadow: 0 4px 0 var(--primary-hover);
+}
+
+.primary-btn:active {
+    transform: translateY(4px);
+    box-shadow: none;
+}
+
+/* Options for Questions */
+.option-btn {
+    background-color: var(--bg-color);
+    border: 2px solid var(--border-color);
+    padding: 15px;
+    margin: 10px 0;
+    border-radius: 12px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    width: 100%;
+    text-align: left;
+    color: var(--text-main);
+    transition: 0.2s;
+}
+
+.option-btn:hover {
+    border-color: var(--primary-color);
+}
+
+.option-btn.correct {
+    background-color: #d4edda;
+    border-color: #28a745;
+    color: #155724;
+}
+
+.option-btn.wrong {
+    background-color: #f8d7da;
+    border-color: #dc3545;
+    color: #721c24;
+}
+
+.hidden {
+    display: none !important;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
