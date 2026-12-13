@@ -1,134 +1,219 @@
-/* Soft & Soothing Theme */
 :root {
-    --bg-color: #FDFBF7; /* Cream background */
-    --primary-color: #2A9D8F; /* Soft Teal */
-    --primary-hover: #21867a;
-    --text-main: #264653; /* Dark Slate */
-    --card-bg: #FFFFFF;
-    --border-color: #E9ECEF;
+    --bg: #ffffff;
+    --text: #3c3c3c;
+    --primary: #58cc02;      /* Duolingo Green */
+    --primary-dark: #46a302; /* 3D Button Shadow */
+    --secondary: #1cb0f6;    /* Blue */
+    --secondary-dark: #1899d6;
+    --gray: #e5e5e5;
+    --gray-dark: #afafaf;
 }
 
 * {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-family: 'Nunito', sans-serif;
+    user-select: none;
 }
 
 body {
-    background-color: var(--bg-color);
-    color: var(--text-main);
+    background-color: var(--bg);
+    color: var(--text);
+    height: 100vh;
     display: flex;
     flex-direction: column;
-    height: 100vh;
+}
+
+/* Header & Progress */
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 20px;
+    max-width: 600px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.stat {
+    font-weight: 800;
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.progress-bar-container {
+    flex: 1;
+    height: 16px;
+    background-color: var(--gray);
+    border-radius: 10px;
+    margin: 0 20px;
     overflow: hidden;
 }
 
-/* Header */
-header {
-    display: flex;
-    justify-content: space-between;
-    padding: 20px;
-    background-color: var(--card-bg);
-    border-bottom: 2px solid var(--border-color);
-    font-weight: bold;
-    font-size: 1.2rem;
-}
-
-/* Main Container */
-main {
-    flex: 1;
-    padding: 20px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    position: relative;
+.progress-bar {
+    height: 100%;
+    width: 0%;
+    background-color: var(--primary);
+    border-radius: 10px;
+    transition: width 0.3s ease;
 }
 
 /* Screens */
+main {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    max-width: 600px;
+    margin: 0 auto;
+    width: 100%;
+}
+
 .screen {
     display: none;
     width: 100%;
-    max-width: 400px;
     text-align: center;
-    background: var(--card-bg);
-    padding: 30px;
-    border-radius: 20px;
-    box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+    animation: slideUp 0.4s ease;
 }
 
 .screen.active {
     display: block;
-    animation: fadeIn 0.4s ease;
+}
+
+.mascot {
+    font-size: 80px;
+    margin-bottom: 20px;
+    animation: float 3s ease-in-out infinite;
 }
 
 h1 {
+    font-size: 2rem;
+    font-weight: 800;
     margin-bottom: 10px;
-    color: var(--primary-color);
+    color: var(--text);
 }
 
 p {
-    margin-bottom: 25px;
-    font-size: 1.1rem;
-    color: #666;
+    font-size: 1.2rem;
+    color: #777;
+    margin-bottom: 30px;
 }
 
-/* Buttons */
-.primary-btn {
-    background-color: var(--primary-color);
+/* Duolingo Buttons */
+.duo-btn {
+    background-color: var(--primary);
     color: white;
     border: none;
-    padding: 15px 30px;
-    border-radius: 12px;
+    border-radius: 16px;
+    padding: 16px 24px;
     font-size: 1.1rem;
-    font-weight: bold;
-    cursor: pointer;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
     width: 100%;
-    transition: 0.2s;
-    box-shadow: 0 4px 0 var(--primary-hover);
+    max-width: 350px;
+    cursor: pointer;
+    box-shadow: 0 5px 0 var(--primary-dark);
+    transition: all 0.1s;
+    margin-top: 20px;
 }
 
-.primary-btn:active {
-    transform: translateY(4px);
-    box-shadow: none;
+.duo-btn:active {
+    transform: translateY(5px);
+    box-shadow: 0 0px 0 var(--primary-dark);
 }
 
-/* Options for Questions */
-.option-btn {
-    background-color: var(--bg-color);
-    border: 2px solid var(--border-color);
-    padding: 15px;
-    margin: 10px 0;
+/* Lesson UI */
+.question-area {
+    margin-bottom: 30px;
+}
+
+#question-text {
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+}
+
+#audio-btn-container button {
+    background: var(--secondary);
+    color: white;
+    border: none;
+    padding: 10px 20px;
     border-radius: 12px;
-    font-size: 1.1rem;
+    font-size: 1.2rem;
     cursor: pointer;
-    width: 100%;
-    text-align: left;
-    color: var(--text-main);
+    box-shadow: 0 4px 0 var(--secondary-dark);
+}
+
+.options-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+.option-card {
+    background: white;
+    border: 2px solid var(--gray);
+    border-bottom: 4px solid var(--gray-dark);
+    border-radius: 12px;
+    padding: 20px;
+    font-size: 1.2rem;
+    font-weight: 700;
+    cursor: pointer;
     transition: 0.2s;
+    color: var(--text);
 }
 
-.option-btn:hover {
-    border-color: var(--primary-color);
+.option-card:hover {
+    background: #f7f7f7;
 }
 
-.option-btn.correct {
-    background-color: #d4edda;
-    border-color: #28a745;
-    color: #155724;
+.option-card.selected {
+    border-color: var(--secondary);
+    border-bottom-width: 2px;
+    background: #ddf4ff;
+    color: var(--secondary-dark);
 }
 
-.option-btn.wrong {
-    background-color: #f8d7da;
-    border-color: #dc3545;
-    color: #721c24;
+.option-card.correct {
+    border-color: var(--primary);
+    border-bottom-width: 2px;
+    background: #d7ffb8;
+    color: var(--primary-dark);
 }
 
-.hidden {
-    display: none !important;
+.option-card.wrong {
+    border-color: #ea2b2b;
+    border-bottom-width: 2px;
+    background: #ffdfe0;
+    color: #ea2b2b;
 }
 
-@keyframes fadeIn {
-    from { opacity: 0; transform: translateY(10px); }
+#footer-area {
+    margin-top: 30px;
+}
+
+#feedback {
+    font-weight: 800;
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+    min-height: 25px;
+}
+
+.hidden { display: none !important; }
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(20px); }
     to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+    100% { transform: translateY(0px); }
 }
