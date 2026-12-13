@@ -1,4 +1,4 @@
-const CACHE_NAME = 'farsiyar-v1';
+const CACHE_NAME = 'farsiyar-v2';
 const ASSETS_TO_CACHE = [
     './',
     './index.html',
