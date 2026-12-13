@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FarsiYar - Learn Farsi</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#2A9D8F">
+</head>
+<body>
+
+    <!-- Top Bar (Streak & XP) -->
+    <header>
+        <div class="stat">🔥 <span id="streak">1</span> Days</div>
+        <div class="stat">⚡ <span id="xp">0</span> XP</div>
+    </header>
+
+    <!-- Main Screen -->
+    <main id="app-container">
+        <!-- Home Screen -->
+        <div id="home-screen" class="screen active">
+            <h1>Khush Aamdeed!</h1>
+            <p>Farsi seekhna shuru karein.</p>
+            <button class="primary-btn" onclick="startLesson()">Lesson 1: Greetings</button>
+        </div>
+
+        <!-- Lesson Screen -->
+        <div id="lesson-screen" class="screen">
+            <h2 id="question-text">Loading...</h2>
+            <div id="options-container">
+                <!-- Options will load here via JavaScript -->
+            </div>
+            <p id="feedback-msg"></p>
+            <button class="primary-btn hidden" id="next-btn" onclick="nextQuestion()">Next</button>
+        </div>
+
+        <!-- Completion Screen -->
+        <div id="complete-screen" class="screen">
+            <h1>Shabash! (شاباش)</h1>
+            <p>Aap ne lesson mukammal kar liya.</p>
+            <button class="primary-btn" onclick="goHome()">Back to Home</button>
+        </div>
+    </main>
+
+    <script src="app.js"></script>
+    <!-- Service Worker Registration for Offline -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('sw.js');
+        }
+    </script>
+</body>
+</html>
