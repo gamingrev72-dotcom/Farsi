@@ -2,53 +2,63 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FarsiYar - Learn Farsi</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>FarsiYar - Premium</title>
     <link rel="stylesheet" href="style.css">
     <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#2A9D8F">
+    <meta name="theme-color" content="#58cc02">
+    <!-- Google Fonts for Premium Look -->
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
 </head>
 <body>
 
-    <!-- Top Bar (Streak & XP) -->
+    <!-- Top Bar -->
     <header>
-        <div class="stat">🔥 <span id="streak">1</span> Days</div>
-        <div class="stat">⚡ <span id="xp">0</span> XP</div>
+        <div class="stat"><span class="icon">🔥</span> <span id="streak">0</span></div>
+        <div class="progress-bar-container">
+            <div class="progress-bar" id="progress-bar"></div>
+        </div>
+        <div class="stat"><span class="icon">⚡</span> <span id="xp">0</span></div>
     </header>
 
-    <!-- Main Screen -->
-    <main id="app-container">
+    <!-- Main Screens -->
+    <main id="app">
+        
         <!-- Home Screen -->
         <div id="home-screen" class="screen active">
-            <h1>Khush Aamdeed!</h1>
-            <p>Farsi seekhna shuru karein.</p>
-            <button class="primary-btn" onclick="startLesson()">Lesson 1: Greetings</button>
+            <div class="mascot">🦉</div> <!-- Owl mascot placeholder -->
+            <h1>FarsiYar</h1>
+            <p>Learn Farsi step by step</p>
+            <button class="duo-btn" onclick="startLesson()">START LESSON 1</button>
         </div>
 
         <!-- Lesson Screen -->
         <div id="lesson-screen" class="screen">
-            <h2 id="question-text">Loading...</h2>
-            <div id="options-container">
-                <!-- Options will load here via JavaScript -->
+            <div class="question-area">
+                <h2 id="question-text">Choose the correct meaning</h2>
+                <div id="audio-btn-container"></div>
             </div>
-            <p id="feedback-msg"></p>
-            <button class="primary-btn hidden" id="next-btn" onclick="nextQuestion()">Next</button>
+            
+            <div id="options-container" class="options-grid">
+                <!-- Options will go here -->
+            </div>
+
+            <div id="footer-area">
+                <div id="feedback"></div>
+                <button class="duo-btn hidden" id="continue-btn" onclick="nextQuestion()">CONTINUE</button>
+            </div>
         </div>
 
-        <!-- Completion Screen -->
+        <!-- Complete Screen -->
         <div id="complete-screen" class="screen">
-            <h1>Shabash! (شاباش)</h1>
-            <p>Aap ne lesson mukammal kar liya.</p>
-            <button class="primary-btn" onclick="goHome()">Back to Home</button>
+            <h1 style="color: #ffc800;">LEVEL COMPLETE!</h1>
+            <div class="mascot">🏆</div>
+            <p>You are learning fast.</p>
+            <button class="duo-btn" onclick="goHome()">COLLECT REWARD</button>
         </div>
+
     </main>
 
     <script src="app.js"></script>
-    <!-- Service Worker Registration for Offline -->
-    <script>
-        if ('serviceWorker' in navigator) {
-            navigator.serviceWorker.register('sw.js');
-        }
-    </script>
 </body>
 </html>
