@@ -1,0 +1,15 @@
+{
+    "name": "FarsiYar",
+    "short_name": "FarsiYar",
+    "start_url": "./index.html",
+    "display": "standalone",
+    "background_color": "#FDFBF7",
+    "theme_color": "#2A9D8F",
+    "icons": [
+        {
+            "src": "https://cdn-icons-png.flaticon.com/512/3767/3767084.png",
+            "sizes": "512x512",
+            "type": "image/png"
+        }
+    ]
+}
