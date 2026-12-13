@@ -1,55 +1,83 @@
-// Data for Lesson 1 (Greetings)
+// Real Farsi Data (Alphabet & Basics)
 const lessonData = [
     {
-        question: "What does 'Salam' (سلام) mean?",
-        options: ["Goodbye", "Hello", "Thank you", "Please"],
-        answer: "Hello"
+        question: "What does 'آب' (Aab) mean?",
+        farsi: "آب",
+        options: ["Water", "Bread", "House", "Book"],
+        answer: "Water",
+        speakText: "آب"
     },
     {
-        question: "How do you say 'Thank you' in Farsi?",
-        options: ["Khodahafez", "Bale", "Kheili Mamnoon", "Na"],
-        answer: "Kheili Mamnoon"
+        question: "What does 'بابا' (Baba) mean?",
+        farsi: "بابا",
+        options: ["Mother", "Father", "Brother", "Sister"],
+        answer: "Father",
+        speakText: "بابا"
     },
     {
-        question: "What is the Farsi word for 'Yes'?",
-        options: ["Na (نه)", "Bale (بله)", "Salam (سلام)", "Mamnoon (ممنون)"],
-        answer: "Bale (بله)"
+        question: "What does 'سلام' (Salam) mean?",
+        farsi: "سلام",
+        options: ["Goodbye", "Hello", "Thanks", "Sorry"],
+        answer: "Hello",
+        speakText: "سلام"
+    },
+    {
+        question: "Which word means 'Thank you'?",
+        farsi: "ممنون",
+        options: ["Khodahafez", "Bale", "Mamnoon", "Na"],
+        answer: "Mamnoon",
+        speakText: "ممنون"
     }
 ];
 
-let currentQuestionIndex = 0;
+let currentIndex = 0;
 let xp = 0;
 let streak = 1;
 
-// Elements
+// UI Elements
 const homeScreen = document.getElementById('home-screen');
 const lessonScreen = document.getElementById('lesson-screen');
 const completeScreen = document.getElementById('complete-screen');
 const questionText = document.getElementById('question-text');
 const optionsContainer = document.getElementById('options-container');
-const feedbackMsg = document.getElementById('feedback-msg');
-const nextBtn = document.getElementById('next-btn');
+const feedback = document.getElementById('feedback');
+const continueBtn = document.getElementById('continue-btn');
+const progressBar = document.getElementById('progress-bar');
 const xpDisplay = document.getElementById('xp');
 const streakDisplay = document.getElementById('streak');
+const audioBtnContainer = document.getElementById('audio-btn-container');
 
-// Initialize App from Local Storage
+// Text to Speech (Farsi Audio)
+function speakFarsi(text) {
+    if ('speechSynthesis' in window) {
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = 'fa-IR'; // Iranian Persian
+        utterance.rate = 0.9; // Thora slow taake samajh aaye
+        window.speechSynthesis.speak(utterance);
+    } else {
+        alert("Your browser does not support audio.");
+    }
+}
+
+// Initialize App
 function init() {
     let savedXp = localStorage.getItem('farsiXp');
     if (savedXp) {
         xp = parseInt(savedXp);
         xpDisplay.innerText = xp;
     }
+    streakDisplay.innerText = streak;
 }
 init();
 
-// Functions to change screens
 function switchScreen(hide, show) {
     hide.classList.remove('active');
     show.classList.add('active');
 }
 
 function startLesson() {
-    currentQuestionIndex = 0;
+    currentIndex = 0;
+    xpDisplay.innerText = xp;
     switchScreen(homeScreen, lessonScreen);
     loadQuestion();
 }
@@ -58,52 +86,81 @@ function goHome() {
     switchScreen(completeScreen, homeScreen);
 }
 
-// Load Question Logic
+// Load Question
 function loadQuestion() {
-    feedbackMsg.innerText = "";
-    nextBtn.classList.add('hidden');
+    feedback.innerText = "";
+    continueBtn.classList.add('hidden');
     optionsContainer.innerHTML = "";
+    audioBtnContainer.innerHTML = "";
 
-    const currentQ = lessonData[currentQuestionIndex];
+    const currentQ = lessonData[currentIndex];
     questionText.innerText = currentQ.question;
 
+    // Add Audio Button
+    const audioBtn = document.createElement('button');
+    audioBtn.innerText = "🔊 Listen";
+    audioBtn.onclick = () => speakFarsi(currentQ.speakText);
+    audioBtnContainer.appendChild(audioBtn);
+
+    // Auto-play audio when question loads
+    setTimeout(() => speakFarsi(currentQ.speakText), 500);
+
+    // Update Progress Bar
+    let percent = (currentIndex / lessonData.length) * 100;
+    progressBar.style.width = percent + "%";
+
+    // Create Options
     currentQ.options.forEach(option => {
-        const btn = document.createElement('button');
-        btn.innerText = option;
-        btn.classList.add('option-btn');
-        btn.onclick = () => checkAnswer(btn, option, currentQ.answer);
-        optionsContainer.appendChild(btn);
+        const div = document.createElement('div');
+        div.classList.add('option-card');
+        div.innerText = option;
+        div.onclick = () => checkAnswer(div, option, currentQ.answer);
+        optionsContainer.appendChild(div);
     });
 }
 
-// Check Answer Logic
-function checkAnswer(selectedBtn, selectedOption, correctAnswer) {
-    // Disable all buttons
-    const allBtns = document.querySelectorAll('.option-btn');
-    allBtns.forEach(btn => btn.disabled = true);
+// Check Answer
+function checkAnswer(selectedDiv, selectedText, correctAnswer) {
+    const allCards = document.querySelectorAll('.option-card');
+    
+    // Disable clicks
+    allCards.forEach(card => card.style.pointerEvents = 'none');
 
-    if (selectedOption === correctAnswer) {
-        selectedBtn.classList.add('correct');
-        feedbackMsg.innerText = "Bohat khoob! (Correct)";
-        feedbackMsg.style.color = "#28a745";
+    if (selectedText === correctAnswer) {
+        selectedDiv.classList.add('correct');
+        feedback.innerText = "Excellent! (Bohat Khoob)";
+        feedback.style.color = "#58cc02";
         xp += 10;
         xpDisplay.innerText = xp;
         localStorage.setItem('farsiXp', xp);
     } else {
-        selectedBtn.classList.add('wrong');
-        feedbackMsg.innerText = "Ghalat jawab. Sahi jawab: " + correctAnswer;
-        feedbackMsg.style.color = "#dc3545";
+        selectedDiv.classList.add('wrong');
+        // Highlight correct answer
+        allCards.forEach(card => {
+            if (card.innerText === correctAnswer) {
+                card.classList.add('correct');
+            }
+        });
+        feedback.innerText = "Correct answer: " + correctAnswer;
+        feedback.style.color = "#ea2b2b";
     }
 
-    nextBtn.classList.remove('hidden');
+    // Change Continue button color
+    continueBtn.style.backgroundColor = selectedText === correctAnswer ? "var(--primary)" : "var(--secondary)";
+    continueBtn.style.boxShadow = selectedText === correctAnswer ? "0 5px 0 var(--primary-dark)" : "0 5px 0 var(--secondary-dark)";
+    
+    continueBtn.classList.remove('hidden');
 }
 
-// Next Question Logic
+// Next Question
 function nextQuestion() {
-    currentQuestionIndex++;
-    if (currentQuestionIndex < lessonData.length) {
+    currentIndex++;
+    if (currentIndex < lessonData.length) {
         loadQuestion();
     } else {
-        switchScreen(lessonScreen, completeScreen);
+        progressBar.style.width = "100%";
+        setTimeout(() => {
+            switchScreen(lessonScreen, completeScreen);
+        }, 500);
     }
 }
